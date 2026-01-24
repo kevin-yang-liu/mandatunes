@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <meta
+     name="viewport"
+     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+   />
+   <title>Mandatunes | Browse Catchy Mandarin Tunes with Pinyin Lyrics and Translations</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link
+     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Serif+SC:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap"
+     rel="stylesheet"
+   />
+   <script defer src="/_vercel/insights/script.js"></script>
+   <link rel="icon" href="logo.png" type="image/png" />
+   <link rel="stylesheet" href="styles.css" />
+ </head>
+ <body>
+   <div class="glow glow-one" aria-hidden="true"></div>
+   <div class="glow glow-two" aria-hidden="true"></div>
+   <div class="grid" aria-hidden="true"></div>
+
+
+   <header class="hero">
+     <div class="hero-copy">
+       <div class="hero-brand">
+         <img src="logo.png" alt="Mandatunes logo" class="hero-logo" />
+         <!-- <span class="pill">Mandatunes</span> -->
+       </div>
+       <div id="loadingStatus" class="loading-status" aria-live="polite"></div>
+       <h1>Browse Catchy Mandarin Tunes with Pinyin Lyrics and Translations</h1>
+       <button
+         id="learnMoreToggle"
+         class="search-help-toggle learn-more-toggle"
+         type="button"
+         aria-expanded="true"
+       >
+         <span class="learn-more-text">Learn more</span>
+         <span class="search-help-chevron" aria-hidden="true"></span>
+       </button>
+       <div id="learnMore" class="learn-more">
+         <p id="introCopy">
+           <span<span class="intro-line">
+  For anyone who <strong>loves Chinese songs</strong> or wants to discover new favorites
+</span>
+
+<span class="intro-line">
+  Search <strong>100,000+ Chinese songs</strong> by pinyin or English to view lyrics with:
+</span>
+
+<span class="intro-line bullet-line">• <strong>Pinyin</strong></span>
+<span class="intro-line bullet-line">• <strong>Translation in English</strong> (and 99 others)</span>
+<span class="intro-line bullet-line">• <strong>Embedded Youtube Music Video</strong></span>
+
+<span class="intro-line">
+          When searching for songs, hover over the <strong><span class="nowrap">▶︎ •၊၊||၊|။| |</span></strong> icon to listen to a preview (desktop only)
+</span>
+
+<span class="intro-line">
+  To save a song you like, click <strong>Open in Spotify / Apple Music / YouTube</strong> and save to a playlist
+</span>
+
+<span class="intro-line">
+  Browse through <strong>trending and curated lists</strong> to discover trending and classic songs
+</span>
+
+
+
+         </p>
+       </div>
+    </div>
+  </header>
+
+
+   <main class="main">
+     <section class="search-pane">
+      <section class="matches-head">
+       <div class="section-head">
+         <!-- <h2 id="resultsTitle">Search Artist / Song</h2> -->
+         <span id="resultsCount"></span>
+       </div>
+       <div class="pane-ornament">Search Songs & Artists · 搜索</div>
+       <p class="pane-note">
+         Search the pinyin (with spaces and no tone marks) <br> Or the English name if the artist or song has one
+       </p>
+       <p class="section-desc">
+        
+       </p>
+       <button
+         id="searchHelpToggle"
+         class="search-help-toggle"
+         type="button"
+         aria-expanded="false"
+       >
+         <span>Pinyin search examples</span>
+         <span class="search-help-chevron" aria-hidden="true"></span>
+       </button>
+       <p class="section-help">
+         Omit tone marks and add space between each syllable when typing pinyin
+         <br>&nbsp&nbsp∙ "zhou jie lun" searchs all songs by or featuring 周杰伦 (Jay Chou)
+         <br>&nbsp&nbsp∙ "qi li xiang" searches the song 七里香 by Jay Chou
+         <br>&nbsp&nbspThe search engine is currently in beta, some errors might occur
+
+         
+       </p>
+       <div class="search">
+         <div class="search-field">
+           <input
+             id="searchInput"
+             type="search"
+             placeholder="zhou jie lun"
+             autocomplete="off"
+           />
+           <button id="clearBtn" class="clear-inside" type="button" aria-label="Clear search">
+             ×
+           </button>
+         </div>
+        <button id="searchBtn" type="button" aria-label="Search">
+          <img src="search.png" alt="" class="search-icon" />
+        </button>
+       </div>
+       <p class="results-label" id="resultsLabel"></p>
+      </section>
+
+      <section class="results">
+        <div class="results-list suggestion-list" id="resultsList"></div>
+        <p class="empty" id="resultsEmpty">No song searched.</p>
+      </section>
+     </section>
+
+
+     <section class="lyrics" id="lyricsSection">
+         <div class="lyrics-head">
+          <div class="lyrics-head-top">
+            <div class="title-stack">
+              <div class="album-row">
+                <div class="album-cover-wrap" aria-hidden="true">
+                  <img id="albumCover" class="album-cover" alt="Album cover" />
+                  <div class="album-symbols" id="albumSymbols" aria-hidden="true"></div>
+                </div>
+                <div class="lyrics-nav lyrics-nav-inline">
+                  <button id="lyricsPrev" class="lyrics-nav-btn" type="button" aria-label="Previous song">
+                    Previous
+                  </button>
+                  <button id="lyricsNext" class="lyrics-nav-btn" type="button" aria-label="Next song">
+                    Next song
+                  </button>
+                </div>
+              </div>
+              <div class="lyrics-title">
+                <div class="title-cn" id="titleCn">Song title</div>
+                <div class="title-py" id="titlePy">Pinyin title</div>
+                <div class="title-en" id="titleEn">English title</div>
+                <div class="lyrics-meta" id="lyricsMeta"></div>
+              </div>
+            </div>
+            <div class="meta">
+              <span id="artist"></span>
+              <span id="notes"></span>
+            </div>
+            <button id="backToSection" class="back-to-section" type="button" aria-label="Back to previous section">
+              ↑
+            </button>
+          </div>
+               <div class="script-controls">
+                 <div class="language-controls">
+                   <label class="language-label" for="modeSelect">Characters:</label>
+                   <select id="modeSelect" class="language-select" aria-label="Script mode">
+                     <option value="simplified">Simplified</option>
+                     <option value="traditional">Traditional</option>
+                   </select>
+                 </div>
+                 <div class="language-controls">
+                   <label class="language-label" for="languageSelect">Language:</label>
+                   <select id="languageSelect" class="language-select" aria-label="Translation language"></select>
+                 </div>
+               </div>
+        <div class="listen-block">
+          <button
+            id="listenToggle"
+            class="listen-toggle"
+            type="button"
+            aria-expanded="false"
+          >
+            <span>Listen on</span>
+            <span class="listen-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="listen-panel is-collapsed" id="listenPanel">
+          <div class="listen-row">
+            <a
+              data-service="spotify"
+              id="spotifyLink"
+              class="spotify-link is-disabled"
+              href="#"
+              target="_blank"
+              rel="noopener"
+            >
+              Spotify
+            </a>
+            <a
+              data-service="youtube"
+              id="youtubeLink"
+              class="youtube-link is-disabled"
+              href="#"
+              target="_blank"
+              rel="noopener"
+            >
+              YouTube
+            </a>
+            <a
+              data-service="apple"
+              id="appleMusicLink"
+              class="apple-music-link is-disabled"
+              href="#"
+              target="_blank"
+              rel="noopener"
+            >
+              Apple Music
+           </a>
+          </div>
+          <div class="listen-settings">
+            <span>(open in</span>
+            <button type="button" class="listen-setting" data-choice="app">App</button>
+            <button type="button" class="listen-setting" data-choice="browser">Browser</button>
+            <span>)</span>
+          </div>
+          </div>
+        </div>
+        </div>
+        <div class="lyrics-video-wrap is-hidden" id="youtubeEmbedWrap">
+          <div class="lyrics-video-note"></div>
+          <div class="lyrics-video">
+          <iframe
+            id="youtubeEmbed"
+            class="youtube-embed"
+            title="YouTube video player"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          </div>
+          <div class="video-nav is-hidden" id="youtubeNav">
+            <div class="video-nav-left"></div>
+            <div class="video-nav-right">
+              <button id="youtubePrev" class="youtube-prev" type="button" aria-label="Previous video">
+                Previous
+              </button>
+              <button id="youtubeNext" class="youtube-next" type="button" aria-label="Next video">
+                Next video
+              </button>
+              
+              <!-- <button id="forceAutoscroll" class="youtube-next" type="button" aria-label="Force autoscroll">
+                Force autoscroll
+              </button> -->
+             
+            </div>
+          </div>
+        </div>
+        <div class="lyrics-lines" id="lyricsLines">
+          <div class="lyrics-top-wrap">
+            <button id="lyricsTop" class="back-to-section lyrics-top" type="button" aria-label="Back to top">
+              ↑
+            </button>
+          </div>
+          <div class="lyrics-lines-inner" id="lyricsLinesInner"></div>
+            <div class="lyrics-scroll-toggle-wrap">
+              <div class="lyrics-line-skip">
+                <button id="youtubeBack1" class="lyrics-skip-btn" type="button" aria-label="Previous lyric line">
+                <span class="skip-icon skip-icon-back" aria-hidden="true">▶</span>
+                </button>
+                <button id="youtubeForward1" class="lyrics-skip-btn" type="button" aria-label="Next lyric line">
+                <span class="skip-icon skip-icon-forward" aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <button id="autoscrollPauseToggle" class="lyrics-scroll-toggle" type="button" aria-label="Pause autoscroll">
+              ▶
+              </button>
+            </div>
+        </div>
+        <div class="lyrics-controls video-controls-inline">
+          <button id="youtubeToggle" class="youtube-toggle" type="button" aria-pressed="false">
+            Play
+          </button>
+          <div class="video-skip-inline" id="youtubeSkipNav">
+            <button id="youtubeBack5" class="youtube-skip" type="button" aria-label="Back 5 seconds">
+              -5
+            </button>
+            <button id="youtubeForward5" class="youtube-skip" type="button" aria-label="Forward 5 seconds">
+              +5
+            </button>
+          </div>
+        </div>
+        <div class="autoscroll-controls">
+          <div class="autoscroll-speed-wrap">
+            <label class="autoscroll-label" for="autoscrollSpeed">Speed</label>
+            <input
+              id="autoscrollSpeed"
+              class="autoscroll-speed"
+              type="range"
+              min="20"
+              max="120"
+              value="40"
+              step="1"
+            />
+          </div>
+          <button id="autoscrollToggle" class="autoscroll-toggle" type="button" aria-pressed="false">
+            Autoscroll
+          </button>
+        </div>
+      </section>
+
+    <section class="suggestions-pane is-collapsed" id="suggestionsPane">
+      <div class="suggestions">
+        <div class="pane-ornament">Curated Lists · 歌单</div>
+        <p class="pane-note">
+          Explore recommended songs and artists
+        </p>
+        <button id="curatedToggle" class="curated-toggle" type="button" aria-pressed="false">
+          Show lists
+        </button>
+        <div class="suggestions-group">
+          <div class="suggestions-title">
+            Trending songs
+          </div>
+          <div class="suggestion-list" id="trendingSongsList">Loading songs... this may take 5 seconds the first time</div>
+        </div>
+        <div class="suggestions-group">
+          <div class="suggestions-title">
+            Top 100 artists 
+          </div>
+          <div class="suggestion-list" id="featuredList">Loading songs... this may take 5 seconds the first time</div>
+        </div>
+        <div class="suggestions-group">
+          <div class="suggestions-title">
+            Most played songs
+          </div>
+          <div class="suggestion-list" id="popularSongsList">Loading songs... this may take 5 seconds the first time</div>
+        </div>
+        <div class="suggestions-group">
+          <div class="suggestions-title suggestions-title-row">
+            <span>25 fresh songs, picked for you</span>
+          </div>
+          <div class="suggestiontters-subtext">From a library of 100k tracks</div>
+          <div class="suggestion-list-wrap">
+            <button id="randomRefresh" class="random-refresh" type="button">Refresh</button>
+            <div class="suggestion-list" id="randomSongsList">Loading songs... this may take 5 seconds the first time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+   </main>
+
+   <div class="faq-ornament-wrap">
+     <div class="pane-ornament">FAQ · 常见问题</div>
+   </div>
+   <section class="faq" id="faqSection">
+     <div class="faq-inner">
+       <!-- <div class="faq-header">
+         <div class="faq-title">
+           <h2>Questions people ask</h2>
+         </div>
+       </div> -->
+       <div class="faq-panel" id="faqPanel" aria-hidden="true">
+        <div class="faq-item">
+          <h3>Do I need to sign up/log in?</h3>
+          <p>Nope, there&apos;s no login required to use.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it free?</h3>
+          <p>Yes, it&apos;s free to use.
+            </div>
+        <div class="faq-item">
+          <h3>What songs are included?</h3>
+          <p>The library pulls from a fixed list of ~103k Chinese songs, but search and lyrics fetching are still in beta so they occasionally might not show or show incorrectly.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I save a song I like?</h3>
+          <p>Saving isn&apos;t a feature, but you can click "Listen on..." to open the song in Spotify/Apple Music/Youtube and save it in a playlist there.</p>
+        </div>
+               <div class="faq-item">
+          <h3>Why do I need to control the autoscroll speed?</h3>
+          <p> Youtube API does not provide access to the exact timing of lyrics in the video, so the autoscroll speed is an estimate based on average speed. You can adjust it to match the speed of the song. </p>
+            </div>
+            <div class="faq-item">
+          <h3>What if I don't read English?</h3>
+          <p> You can change the translation language using the dropdown above the lyrics. There are 100 languages available.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How can I request a song to be added?</h3>
+          <p>Scroll down and email the address in the footer with the artist and song title.</p>
+        </div>
+       </div>
+     </div>
+   </section>
+
+   <footer>
+     <p>
+      Have a song you'd like us to add? Email <a href="mailto:kevin@mandatunes.com">kevin@mandatunes.com</a>
+      <br> Enjoying the website? Support its development on
+      <a class="footer-link-nowrap" href="https://buymeacoffee.com/kevinyliu?status=1" target="_blank" rel="noopener">Buy Me a Coffee</a> 💛
+     </p>
+   </footer>
+
+
+   <div class="artist-tooltip" id="artistTooltip" aria-hidden="true">
+     <img id="artistTooltipImg" alt="" />
+   </div>
+
+
+   <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/cn2t.js"></script>
+   <script src="vendor/pinyin-pro.min.js"></script>
+   <script src="trending-data.js"></script>
+   <script src="app.js"></script>
+ </body>
+</html>
