@@ -2732,7 +2732,7 @@ const autoscrollState = {
 
 const AUTOSCROLL_MIN_DWELL = 1200;
 // waits 10 seconds before scrolling to next lyric line
-const AUTOSCROLL_MAX_DWELL = 10000;
+const AUTOSCROLL_MAX_DWELL = 15000;
 
 const AUTOSCROLL_BURST_MS = 220;
 const AUTOSCROLL_SNAP_MS = 520;
