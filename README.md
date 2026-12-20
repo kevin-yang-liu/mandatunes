@@ -5,7 +5,7 @@
 # [mandatunes.com](https://www.mandatunes.com/) Demo Vid
 (source files are private)
 
-- 1500+ monthly visitors
+- 2000+ monthly visitors
 - Top 3 search results for "Learn Mandarin through songs" or similar phrases on Google
 
 
